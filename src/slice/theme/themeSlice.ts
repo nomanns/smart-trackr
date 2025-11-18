@@ -6,10 +6,7 @@ interface ThemeState {
 }
 
 const initialState: ThemeState = {
-  lightMode:
-    (localStorage.getItem('theme') as 'light' | 'dark') === 'light'
-      ? true
-      : false,
+  lightMode: true,
 };
 
 const themeSlice = createSlice({

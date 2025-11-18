@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../app/hooks';
 import { setLoggedInUser } from '../../slice/user/userSlice';
@@ -8,6 +7,7 @@ import { GoogleFormInput } from '../ui/input/GoogleFormInput';
 import { Button } from '../ui/buttons/Button';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { firebaseAuth } from '../../firebase';
+import { loginService } from '../../services/authService';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
@@ -18,37 +18,21 @@ const SignIn = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
     try {
-      const response = await signInWithEmailAndPassword(
-        firebaseAuth,
-        email,
-        password
-      );
+      const user = await loginService(email, password);
 
-      console.info('SignIn/response: ', response);
-      const userData: {
-        email: string;
-        displayName: string;
-        phoneNumber: string;
-        photoUrl: string;
-      } = {
-        email: response?.user?.email ?? '',
-        displayName: response?.user?.displayName ?? '',
-        phoneNumber: response?.user?.phoneNumber ?? '',
-        photoUrl: response?.user?.photoURL ?? '',
-      };
-      console.info('SignIn/userData: ', userData);
-      if (!error && email === userData.email) {
-        dispatch(
-          setLoggedInUser({
-            email: userData.email,
-            username: userData.email,
-            firstName: userData.email,
-            profilePhoto: userData.photoUrl,
-          })
-        );
-        navigate('/');
-      }
+      console.info('SignIn/user: ', user);
+
+      dispatch(
+        setLoggedInUser({
+          email: user.email,
+          username: user.email,
+          firstName: user.name,
+          profilePhoto: user.photo,
+        })
+      );
+      navigate('/');
       // if(response?.user)
       // const res = await axios.get(
       //   `http://localhost:3001/users?email=${email}&password=${password}`

@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import SignIn from './SignIn';
 import styled from 'styled-components';
 import SignUp from './SignUp';
-import { useLocation } from 'react-router-dom';
 
+const ENV = process.env.REACT_APP_ENV;
 const AuthPage: React.FC = () => {
   const [isSignIn, setIsSignIn] = useState<boolean>(true);
+  console.info('AuthPage/ENV: ', ENV);
   // const location = useLocation();
   // useEffect(() => {
   //   if (location.pathname === '/login' && isSignIn !== true) setIsSignIn(true);
